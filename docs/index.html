@@ -60,19 +60,6 @@
       .mono{font-family:"IBM Plex Mono", ui-monospace, monospace}
       .wrap{max-width:1060px; margin:0 auto; padding:0 20px}
 
-      /* ---------- draft bar ---------- */
-      .draftbar{
-        background:var(--ink); color:var(--bg);
-        font-size:13px; line-height:1.6; text-align:center;
-        padding:10px 20px;
-      }
-      .draftbar strong{font-weight:700}
-      .draftbar .tag{
-        display:inline-block; border:1px solid currentColor; border-radius:4px;
-        padding:0 7px; margin-right:8px; font-size:12px; font-weight:700; letter-spacing:.08em;
-        vertical-align:1px;
-      }
-
       /* ---------- brand header ---------- */
       .brandbar{
         display:flex; align-items:center; justify-content:space-between; gap:16px;
@@ -292,7 +279,7 @@
       @media (prefers-color-scheme: dark){ .contact .btn{background:var(--accent); color:#06231d} }
       .contact .placeholder-note{font-size:13px; opacity:.7; margin:14px 0 0}
       footer{padding:30px 0 44px; color:var(--muted); font-size:13.5px}
-      footer .draft-note{
+      footer .source-note{
         border-top:1px solid var(--line); padding-top:18px; margin:0;
       }
       footer strong{color:var(--ink)}
@@ -310,10 +297,6 @@
     </style>
   </head>
   <body>
-
-    <div class="draftbar" role="note">
-      <span class="tag">DRAFT</span><strong>This page is an unpublished draft. Please get the sample clinic's permission before naming it publicly.</strong>
-    </div>
 
     <div class="wrap">
 
@@ -544,12 +527,12 @@
       <div class="contact" id="contact">
         <h2>Want to know if your clinic exists in AI's eyes?</h2>
         <p>Send us your clinic name and website, and start with a measurement. When it's done, you'll get the report, the Top 10 fix list, and the 30-day plan — see where you stand first, then decide whether to act on it.</p>
-        <a class="btn" href="#contact" aria-label="Contact by email (placeholder — replace with a real email address before publishing)">Contact by email</a>
-        <p class="placeholder-note">* Contact details are a placeholder: replace this with a real contact email before this page is published. This page does not collect any visitor information.</p>
+        <a class="btn" href="mailto:nmdbya@gmail.com" aria-label="Contact by email">Contact by email</a>
+        <p class="placeholder-note">* This page does not collect any visitor information.</p>
       </div>
 
       <footer>
-        <p class="draft-note"><strong>Draft note:</strong> This page is an unpublished draft. Please get the sample clinic's permission before naming it publicly. Data source: first-batch measurement of East End Physio (388 Carlaw Ave, Toronto) on 2026-11-19 — 45 runs planned, 40 completed.</p>
+        <p class="source-note">Sample data: first-batch measurement of East End Physio (388 Carlaw Ave, Toronto) on 2026-11-19 — 45 runs planned, 40 completed.</p>
       </footer>
 
     </div>
