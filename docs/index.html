@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Named by AI measures whether ChatGPT, Perplexity, Gemini, and Google AI Mode name, cite, or recommend your Toronto physiotherapy clinic — and who gets the patients instead." />
     <link rel="icon" href="data:," />
     <title>Named by AI — AI Search Visibility Audits for Local Clinics</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -28,6 +29,7 @@
         --warn-line:#d9a406;
         --warn-ink:#5c4300;
         --shadow:0 1px 2px rgba(19,26,22,.05), 0 12px 32px -16px rgba(19,26,22,.18);
+        --nav-bg:rgba(246,247,244,.88);
       }
       @media (prefers-color-scheme: dark){
         :root{
@@ -46,6 +48,7 @@
           --warn-line:#b98a04;
           --warn-ink:#f5d97a;
           --shadow:0 1px 2px rgba(0,0,0,.3), 0 12px 32px -16px rgba(0,0,0,.5);
+          --nav-bg:rgba(13,17,15,.88);
         }
       }
       *{box-sizing:border-box}
@@ -60,31 +63,52 @@
       .mono{font-family:"IBM Plex Mono", ui-monospace, monospace}
       .wrap{max-width:1060px; margin:0 auto; padding:0 20px}
 
-      /* ---------- brand header ---------- */
-      .brandbar{
+      /* ---------- sticky nav ---------- */
+      .nav{
+        position:sticky; top:0; z-index:50;
+        background:var(--nav-bg);
+        backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+        border-bottom:1px solid var(--line);
+      }
+      .nav-inner{
+        max-width:1060px; margin:0 auto; padding:0 20px;
         display:flex; align-items:center; justify-content:space-between; gap:16px;
-        padding:20px 0 0;
+        min-height:60px;
       }
       .brand{
-        display:inline-flex; align-items:center; gap:11px;
+        display:inline-flex; align-items:center; gap:10px;
         font-family:"Source Serif 4", Georgia, serif; font-weight:900;
-        font-size:24px; line-height:1; color:var(--ink); letter-spacing:.01em;
+        font-size:21px; line-height:1; color:var(--ink); letter-spacing:.01em;
+        text-decoration:none; white-space:nowrap;
       }
       .brand .brand-mark{
-        width:34px; height:34px; border-radius:9px; flex:0 0 auto;
+        width:32px; height:32px; border-radius:8px; flex:0 0 auto;
         background:var(--accent); color:#fff;
         display:flex; align-items:center; justify-content:center;
-        font-family:"IBM Plex Mono", monospace; font-size:17px; font-weight:600;
+        font-family:"IBM Plex Mono", monospace; font-size:16px; font-weight:600;
       }
       @media (prefers-color-scheme: dark){ .brand .brand-mark{color:#06231d} }
       .brand .brand-mark::before{content:"N"}
-      .brand small{
-        display:block; font-family:"Inter", sans-serif; font-weight:500;
-        font-size:12.5px; color:var(--muted); letter-spacing:.02em; margin-top:4px;
+      .nav-links{display:flex; align-items:center; gap:4px}
+      .nav-links a{
+        color:var(--muted); text-decoration:none; font-size:14.5px; font-weight:500;
+        padding:8px 11px; border-radius:7px;
       }
+      .nav-links a:hover{color:var(--ink); background:var(--surface-2)}
+      .nav-cta{
+        display:inline-flex; align-items:center; justify-content:center;
+        background:var(--accent); color:#fff; text-decoration:none;
+        font-size:14.5px; font-weight:700; padding:9px 16px; border-radius:8px;
+        white-space:nowrap;
+      }
+      @media (prefers-color-scheme: dark){ .nav-cta{color:#06231d} }
+      .nav-cta:hover{background:var(--accent-strong)}
 
       /* ---------- hero ---------- */
-      .hero{padding:36px 0 8px}
+      .hero{
+        display:grid; grid-template-columns:1.05fr .95fr; gap:44px; align-items:center;
+        padding:56px 0 12px;
+      }
       .hero .kicker{
         display:inline-flex; align-items:center; gap:8px;
         font-size:13px; font-weight:700; letter-spacing:.14em; color:var(--accent);
@@ -93,20 +117,13 @@
       .hero .kicker::before{content:""; width:26px; height:2px; background:var(--accent)}
       h1{
         font-family:"Source Serif 4", Georgia, serif;
-        font-size:clamp(34px, 6.4vw, 58px); line-height:1.22; font-weight:900;
-        margin:0 0 20px; letter-spacing:.01em;
+        font-size:clamp(36px, 5.6vw, 56px); line-height:1.18; font-weight:900;
+        margin:0 0 20px; letter-spacing:.005em;
       }
       h1 .hl{color:var(--accent); white-space:nowrap}
-      .hero .lede{font-size:clamp(16px,2.4vw,19px); color:var(--muted); max-width:42em; margin:0 0 26px}
+      .hero .lede{font-size:clamp(16px,2.2vw,18.5px); color:var(--muted); max-width:34em; margin:0 0 26px}
       .hero .lede strong{color:var(--ink)}
-      .engine-row{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 8px}
-      .engine-chip{
-        border:1px solid var(--line); background:var(--surface); border-radius:999px;
-        padding:7px 14px; font-size:14px; font-weight:500;
-        display:inline-flex; align-items:center; gap:7px;
-      }
-      .engine-chip i{width:7px; height:7px; border-radius:50%; background:var(--accent); display:inline-block}
-      .hero-actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:26px}
+      .hero-actions{display:flex; flex-wrap:wrap; gap:12px}
       .btn{
         display:inline-flex; align-items:center; justify-content:center;
         min-height:48px; padding:10px 24px; border-radius:8px;
@@ -118,6 +135,54 @@
       .btn-primary:hover{background:var(--accent-strong)}
       .btn-ghost{background:transparent; color:var(--ink); border-color:var(--line)}
       .btn-ghost:hover{border-color:var(--accent); color:var(--accent)}
+      .engine-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:22px}
+      .engine-chip{
+        border:1px solid var(--line); background:var(--surface); border-radius:999px;
+        padding:7px 14px; font-size:14px; font-weight:500;
+        display:inline-flex; align-items:center; gap:7px;
+      }
+      .engine-chip i{width:7px; height:7px; border-radius:50%; background:var(--accent); display:inline-block}
+
+      /* hero answer card — a summary of the real 40-run sample */
+      .answer-card{
+        background:var(--surface); border:1px solid var(--line); border-radius:16px;
+        box-shadow:var(--shadow); overflow:hidden;
+      }
+      .answer-head{
+        display:flex; align-items:center; gap:10px;
+        padding:15px 20px; border-bottom:1px solid var(--line);
+        font-size:13.5px; font-weight:700; color:var(--muted);
+      }
+      .answer-head .dot{width:9px; height:9px; border-radius:50%; background:var(--accent); flex:0 0 auto}
+      .answer-head .q{color:var(--ink); font-weight:500}
+      .answer-body{padding:20px 22px 16px}
+      .answer-body .prompt{
+        font-family:"Source Serif 4", Georgia, serif; font-size:17px; font-weight:700;
+        line-height:1.5; margin:0 0 14px;
+      }
+      .answer-body .named-label{
+        font-size:12.5px; font-weight:700; letter-spacing:.08em; color:var(--muted);
+        text-transform:uppercase; margin:0 0 8px;
+      }
+      .answer-body ul{list-style:none; margin:0 0 14px; padding:0}
+      .answer-body li{
+        display:flex; align-items:center; gap:9px; padding:7px 0;
+        border-bottom:1px solid var(--line); font-size:15px; font-weight:500;
+      }
+      .answer-body li:last-child{border-bottom:0}
+      .answer-body li::before{
+        content:""; width:7px; height:7px; border-radius:50%;
+        background:var(--accent); flex:0 0 auto;
+      }
+      .answer-miss{
+        background:var(--zero-soft); border:1px solid var(--line); border-radius:10px;
+        padding:13px 16px; font-size:14.5px; line-height:1.6;
+      }
+      .answer-miss strong{color:var(--zero); font-family:"IBM Plex Mono", monospace; font-size:16px}
+      .answer-foot{
+        padding:13px 22px 16px; background:var(--surface-2);
+        font-size:13px; color:var(--muted); line-height:1.6;
+      }
 
       /* ---------- red line ---------- */
       .redline{
@@ -134,7 +199,7 @@
       .redline p{margin:0; font-size:15px; color:var(--warn-ink)}
 
       /* ---------- sections ---------- */
-      section{padding:52px 0 0}
+      section{padding:56px 0 0}
       .sec-head{margin:0 0 8px}
       .sec-head .no{
         font-family:"IBM Plex Mono", monospace; font-size:13px; font-weight:600;
@@ -145,6 +210,20 @@
         font-size:clamp(24px,4vw,32px); font-weight:900; line-height:1.35; margin:4px 0 10px;
       }
       .sec-sub{color:var(--muted); max-width:44em; margin:0 0 26px}
+      .sec-sub strong{color:var(--ink)}
+
+      /* ---------- three-card rows ---------- */
+      .cards3{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+      .card{
+        background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:24px;
+      }
+      .card .num{
+        font-family:"IBM Plex Mono", monospace; font-size:13px; font-weight:600;
+        color:var(--accent); letter-spacing:.08em; margin-bottom:10px;
+      }
+      .card h3{font-size:18.5px; margin:0 0 8px; line-height:1.4}
+      .card p{margin:0; font-size:14.5px; color:var(--muted)}
+      .card p strong{color:var(--ink)}
 
       /* ---------- sample card ---------- */
       .sample-card{
@@ -205,6 +284,41 @@
       .gap h3 code{font-family:"IBM Plex Mono",monospace; font-size:.92em}
       .gap p{margin:0; font-size:14.5px; color:var(--muted)}
 
+      /* ---------- two-column measure ---------- */
+      .measure-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+      .measure-col{
+        background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:24px 26px;
+      }
+      .measure-col h3{font-size:18.5px; margin:0 0 6px}
+      .measure-col .col-sub{font-size:14.5px; color:var(--muted); margin:0 0 16px}
+      .measure-col ul{list-style:none; margin:0; padding:0}
+      .measure-col li{
+        display:flex; gap:10px; padding:9px 0; border-top:1px solid var(--line);
+        font-size:15px; line-height:1.6;
+      }
+      .measure-col li::before{
+        content:"✓"; color:var(--accent); font-weight:900; flex:0 0 auto;
+      }
+      .measure-col li strong{font-weight:700}
+
+      /* ---------- method toggle ---------- */
+      .method-box{background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); padding:24px 26px; margin-top:12px}
+      .seg{display:inline-flex; border:1px solid var(--line); border-radius:9px; overflow:hidden; margin-bottom:20px}
+      .seg button{
+        appearance:none; border:0; background:transparent; color:var(--muted);
+        font:inherit; font-size:15px; font-weight:700; padding:10px 20px; cursor:pointer; min-height:44px;
+      }
+      .seg button[aria-pressed="true"]{background:var(--accent); color:#fff}
+      @media (prefers-color-scheme: dark){ .seg button[aria-pressed="true"]{color:#06231d} }
+      .formula{
+        font-family:"IBM Plex Mono", monospace; font-size:clamp(16px,3.4vw,24px); font-weight:600;
+        display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:0 0 10px;
+      }
+      .formula .op{color:var(--muted)}
+      .formula .total{color:var(--accent)}
+      .method-note{color:var(--muted); font-size:15px; margin:0; max-width:46em}
+      .method-note strong{color:var(--ink)}
+
       /* ---------- includes ---------- */
       .includes{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
       .inc{
@@ -221,23 +335,21 @@
       }
       .not-included strong{color:var(--ink)}
 
-      /* ---------- method toggle ---------- */
-      .method-box{background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); padding:24px 26px}
-      .seg{display:inline-flex; border:1px solid var(--line); border-radius:9px; overflow:hidden; margin-bottom:20px}
-      .seg button{
-        appearance:none; border:0; background:transparent; color:var(--muted);
-        font:inherit; font-size:15px; font-weight:700; padding:10px 20px; cursor:pointer; min-height:44px;
+      /* ---------- steps ---------- */
+      .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+      .step-card{
+        background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:24px;
+        position:relative;
       }
-      .seg button[aria-pressed="true"]{background:var(--accent); color:#fff}
-      @media (prefers-color-scheme: dark){ .seg button[aria-pressed="true"]{color:#06231d} }
-      .formula{
-        font-family:"IBM Plex Mono", monospace; font-size:clamp(16px,3.4vw,24px); font-weight:600;
-        display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:0 0 10px;
+      .step-card .step-no{
+        font-family:"IBM Plex Mono", monospace; font-size:13px; font-weight:600;
+        color:var(--accent); letter-spacing:.08em; margin-bottom:10px;
       }
-      .formula .op{color:var(--muted)}
-      .formula .total{color:var(--accent)}
-      .method-note{color:var(--muted); font-size:15px; margin:0; max-width:46em}
-      .method-note strong{color:var(--ink)}
+      .step-card h3{font-size:18.5px; margin:0 0 8px; line-height:1.4}
+      .step-card p{margin:0; font-size:14.5px; color:var(--muted)}
+      .step-card p strong{color:var(--ink)}
+      .step-card a{color:var(--accent); font-weight:700; text-decoration:none}
+      .step-card a:hover{text-decoration:underline}
 
       /* ---------- pricing ---------- */
       .prices{display:grid; grid-template-columns:1fr 1fr; gap:12px}
@@ -269,8 +381,8 @@
 
       /* ---------- contact / footer ---------- */
       .contact{
-        margin-top:52px; background:var(--accent-strong); color:#eafaf4; border-radius:14px;
-        padding:34px 30px; text-align:left;
+        margin-top:56px; background:var(--accent-strong); color:#eafaf4; border-radius:14px;
+        padding:38px 32px; text-align:left;
       }
       @media (prefers-color-scheme: dark){ .contact{background:var(--surface-2); color:var(--ink)} }
       .contact h2{font-family:"Source Serif 4", Georgia, serif; font-size:clamp(22px,3.6vw,30px); margin:0 0 10px; font-weight:900}
@@ -284,13 +396,16 @@
       }
       footer strong{color:var(--ink)}
 
+      @media (max-width:820px){
+        .hero{grid-template-columns:1fr; gap:28px; padding-top:40px}
+        .nav-links{display:none}
+      }
       @media (max-width:720px){
-        .hero{padding-top:28px}
         .stats{grid-template-columns:1fr}
         .stat + .stat{border-left:0; border-top:1px solid var(--line)}
         .stat{padding:22px}
         .sample-top .meta{text-align:left}
-        .comp-list,.gaps,.includes,.prices{grid-template-columns:1fr}
+        .comp-list,.gaps,.includes,.prices,.cards3,.steps,.measure-grid{grid-template-columns:1fr}
         .redline{flex-direction:column; gap:8px}
         section{padding-top:42px}
       }
@@ -298,50 +413,101 @@
   </head>
   <body>
 
-    <div class="wrap">
-
-      <!-- BRAND HEADER -->
-      <div class="brandbar">
-        <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span>Named by AI<small>AI Search Visibility Audits for Local Clinics</small></span></div>
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Named by AI</a>
+        <nav class="nav-links" aria-label="Page sections">
+          <a href="#sample">Sample result</a>
+          <a href="#measure">What we measure</a>
+          <a href="#included">What's included</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <a class="nav-cta" href="#contact">Request an audit</a>
       </div>
+    </header>
+
+    <div class="wrap" id="top">
 
       <!-- HERO -->
       <header class="hero">
-        <p class="kicker">GEO Audit · AI Search Visibility</p>
-        <h1>Patients are asking AI,<br />not scrolling <span class="hl">Google</span>.</h1>
-        <p class="lede">
-          Patients in Toronto now ask <strong>ChatGPT, Perplexity, Gemini, and Google AI Mode</strong> directly:
-          “What's a good physiotherapy clinic near me?” AI names a few clinics on the spot —
-          <strong>whether your clinic is on that list can be measured.</strong>
-          A GEO audit measures exactly that: how often your clinic is named, cited, and recommended — and who you're losing to.
-        </p>
-        <div class="engine-row" aria-label="AI engines covered by the audit">
-          <span class="engine-chip"><i></i>ChatGPT</span>
-          <span class="engine-chip"><i></i>Perplexity</span>
-          <span class="engine-chip"><i></i>Gemini</span>
-          <span class="engine-chip"><i></i>Google AI Mode</span>
-        </div>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#contact">Request an audit</a>
-          <a class="btn btn-ghost" href="#sample">See a sample result ↓</a>
+        <div>
+          <p class="kicker">AI Search Visibility Audit · Toronto Physio Clinics</p>
+          <h1>Your next patient asks AI — <span class="hl">not Google</span>.</h1>
+          <p class="lede">
+            When someone in Toronto asks <strong>ChatGPT, Perplexity, or Gemini</strong> for a physiotherapist, the AI names a few clinics on the spot — and skips the rest. We measure whether your clinic is one of the names, <strong>who gets the patients instead</strong>, and exactly what to fix first.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Request an audit</a>
+            <a class="btn btn-ghost" href="#sample">See a real sample result ↓</a>
+          </div>
+          <div class="engine-row" aria-label="AI engines covered by the audit">
+            <span class="engine-chip"><i></i>ChatGPT</span>
+            <span class="engine-chip"><i></i>Perplexity</span>
+            <span class="engine-chip"><i></i>Gemini</span>
+            <span class="engine-chip"><i></i>Google AI Mode</span>
+          </div>
         </div>
 
-        <div class="redline" role="note" aria-label="Important: no guarantees">
-          <div class="mark" aria-hidden="true">!</div>
-          <div>
-            <h2>The ground rules, up front</h2>
-            <p>This service does <strong>not guarantee</strong> any ranking, citation, mention, traffic, or revenue growth. The audit report is a <strong>snapshot of the day it was measured</strong> — AI models change their answers every day, so what we measure today is not a promise about tomorrow. What we deliver is a measurement and a fix list, not a promise.</p>
+        <div class="answer-card" aria-label="Summary of a real sample audit">
+          <div class="answer-head"><span class="dot" aria-hidden="true"></span><span class="q">Patient asks AI: “best physiotherapist in Toronto?”</span></div>
+          <div class="answer-body">
+            <p class="prompt">What patients heard, across 40 real checks:</p>
+            <p class="named-label">Clinics AI kept naming</p>
+            <ul>
+              <li>Cornerstone Physiotherapy</li>
+              <li>Foundation Physiotherapy &amp; Wellness</li>
+              <li>Axis Therapy &amp; Performance</li>
+              <li>Rebuild Physiotherapy</li>
+              <li>Rebalance Sports Medicine</li>
+            </ul>
+            <div class="answer-miss"><strong>0 / 40</strong> — East End Physio, a real Toronto clinic we measured, was not named once in 40 checks.</div>
           </div>
+          <div class="answer-foot">Summary of a real sample audit, measured 2026-11-19: 5 patient questions × 3 engines × 3 runs each, 40 checks completed. Full numbers below.</div>
         </div>
       </header>
 
-      <!-- SAMPLE -->
+      <div class="redline" role="note" aria-label="Important: no guarantees">
+        <div class="mark" aria-hidden="true">!</div>
+        <div>
+          <h2>The ground rules, up front</h2>
+          <p>This service does <strong>not guarantee</strong> any ranking, citation, mention, traffic, or revenue growth. The audit report is a <strong>snapshot of the day it was measured</strong> — AI models change their answers every day, so what we measure today is not a promise about tomorrow. What we deliver is a measurement and a fix list, not a promise.</p>
+        </div>
+      </div>
+
+      <!-- THE SHIFT -->
+      <section id="shift">
+        <div class="sec-head">
+          <span class="no">01 / THE SHIFT</span>
+          <h2 class="sec-title">The first page is now an answer</h2>
+        </div>
+        <p class="sec-sub">Search now happens in two places, and most clinic websites are only built for one of them.</p>
+        <div class="cards3">
+          <div class="card">
+            <div class="num">A · AI ANSWERS FIRST</div>
+            <h3>Patients ask, AI answers</h3>
+            <p>“Who's the best physio near me?” gets an <strong>answer with a name</strong>, not a list of ten links. That name is the new first page — and it's up for grabs right now.</p>
+          </div>
+          <div class="card">
+            <div class="num">B · ONE NAME BEATS TEN LINKS</div>
+            <h3>Named clinics get the call</h3>
+            <p>An AI answer names one or two clinics. Get named and you skip the whole scroll. Stay invisible to the engines and <strong>the call never happens</strong>.</p>
+          </div>
+          <div class="card">
+            <div class="num">C · GOOGLE STILL COUNTS</div>
+            <h3>Rankings still bring patients</h3>
+            <p>Classic Google results still drive real bookings. The good news: the same clean structure AI trusts is what Google rewards. <strong>The audit checks both sides.</strong></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SAMPLE RESULT -->
       <section id="sample">
         <div class="sec-head">
-          <span class="no">01 / SAMPLE RESULT</span>
+          <span class="no">02 / SAMPLE RESULT</span>
           <h2 class="sec-title">A real clinic, measured: 40 questions asked, 0 appearances</h2>
         </div>
-        <p class="sec-sub">This is not simulated data. On 2026-11-19, we ran the first batch of tests on a Toronto physiotherapy clinic. Here is what we found — it does not exist in AI's answers at all.</p>
+        <p class="sec-sub">This is not simulated data. On 2026-11-19, we ran the first batch of tests on a Toronto physiotherapy clinic. Here is what we found — <strong>it does not exist in AI's answers at all.</strong></p>
 
         <div class="sample-card">
           <div class="sample-top">
@@ -378,10 +544,10 @@
       <!-- COMPETITORS -->
       <section id="competitors">
         <div class="sec-head">
-          <span class="no">02 / COMPETITIVE LANDSCAPE</span>
+          <span class="no">03 / COMPETITIVE LANDSCAPE</span>
           <h2 class="sec-title">Who you're losing to</h2>
         </div>
-        <p class="sec-sub">In the same 40 runs, these are the clinics AI named again and again. Patients aren't short on demand — AI is sending them elsewhere.</p>
+        <p class="sec-sub">In the same 40 runs, these are the clinics AI named again and again. Patients aren't short on demand — <strong>AI is sending them elsewhere.</strong></p>
         <div class="comp-list">
           <div class="comp"><span class="rank">01</span><div><div class="name">Cornerstone Physiotherapy</div><div class="note">Named repeatedly by AI in the sample questions</div></div></div>
           <div class="comp"><span class="rank">02</span><div><div class="name">Foundation Physiotherapy &amp; Wellness</div><div class="note">Named repeatedly by AI in the sample questions</div></div></div>
@@ -394,7 +560,7 @@
       <!-- TECH GAPS -->
       <section id="tech">
         <div class="sec-head">
-          <span class="no">03 / TECHNICAL CHECK</span>
+          <span class="no">04 / TECHNICAL CHECK</span>
           <h2 class="sec-title">What's missing technically</h2>
         </div>
         <p class="sec-sub">Visibility isn't just about content. A technical check of the sample clinic's website found three basic gaps — and these are the first things AI looks at when it reads and cites a website.</p>
@@ -417,10 +583,56 @@
         </div>
       </section>
 
-      <!-- INCLUDES -->
-      <section id="includes">
+      <!-- WHAT WE MEASURE -->
+      <section id="measure">
         <div class="sec-head">
-          <span class="no">04 / WHAT'S INCLUDED</span>
+          <span class="no">05 / HOW WE MEASURE</span>
+          <h2 class="sec-title">Two kinds of readers. One audit covers both.</h2>
+        </div>
+        <p class="sec-sub">AI engines and Google read your site differently. The audit checks what each one actually sees — and counts, run by run, whether you show up in the answers.</p>
+        <div class="measure-grid">
+          <div class="measure-col">
+            <h3>What AI engines read</h3>
+            <p class="col-sub">The machine layer that decides whether you can be cited at all.</p>
+            <ul>
+              <li><span><strong>Can AI fetch your pages?</strong> Crawler access for ChatGPT, Perplexity, and Gemini.</span></li>
+              <li><span><strong>llms.txt:</strong> a machine-readable summary AI engines pull from.</span></li>
+              <li><span><strong>Q&amp;A content</strong> written the way patients actually ask.</span></li>
+              <li><span><strong>Schema / JSON-LD</strong> that says what you are and where you are.</span></li>
+            </ul>
+          </div>
+          <div class="measure-col">
+            <h3>What the audit counts</h3>
+            <p class="col-sub">Real prompt runs, not a score guessed from your HTML.</p>
+            <ul>
+              <li><span><strong>Named</strong> — your clinic's name appears in an AI answer.</span></li>
+              <li><span><strong>Cited</strong> — your website is listed as a source.</span></li>
+              <li><span><strong>Recommended</strong> — AI actively sends the patient to you.</span></li>
+              <li><span><strong>Share of voice</strong> — who holds each answer, and which sources it was built from.</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="method-box">
+          <div class="seg" role="group" aria-label="Switch measurement scope">
+            <button type="button" id="btn-sample" aria-pressed="true">Sample snapshot · 40 runs</button>
+            <button type="button" id="btn-full" aria-pressed="false">Full audit · 180 runs</button>
+          </div>
+          <p class="formula" id="formula">
+            <span>5 patient questions</span><span class="op">×</span>
+            <span>3 engines</span><span class="op">×</span>
+            <span>3 runs each</span><span class="op">=</span>
+            <span class="total">45 runs (40 completed)</span>
+          </p>
+          <p class="method-note" id="method-note">
+            <strong>The sample is a snapshot, not a full audit.</strong> First batch measured on 2026-11-19: 45 runs planned, 40 completed, across ChatGPT, Perplexity, and Gemini. The sample is small — it shows whether a problem exists, and is not the same scope as a full audit.
+          </p>
+        </div>
+      </section>
+
+      <!-- WHAT'S INCLUDED -->
+      <section id="included">
+        <div class="sec-head">
+          <span class="no">06 / WHAT'S INCLUDED</span>
           <h2 class="sec-title">What the audit includes</h2>
         </div>
         <p class="sec-sub">One audit delivers three things: a report that shows where you stand, a prioritized fix list, and a 30-day execution schedule.</p>
@@ -444,36 +656,39 @@
         <p class="not-included"><strong>Implementation is not included:</strong> The audit covers measurement and the fix list only — we don't modify your website or write content for you. Whether to make the changes, and who makes them, is up to your clinic.</p>
       </section>
 
-      <!-- METHOD -->
-      <section id="method">
+      <!-- HOW IT WORKS -->
+      <section id="how">
         <div class="sec-head">
-          <span class="no">05 / HOW WE MEASURE</span>
-          <h2 class="sec-title">Where the numbers come from</h2>
+          <span class="no">07 / HOW IT WORKS</span>
+          <h2 class="sec-title">Three steps. No call required.</h2>
         </div>
-        <p class="sec-sub">The method is open and the scope is verifiable. Switch between the two scopes below to see the difference between the sample snapshot and a full audit.</p>
-        <div class="method-box">
-          <div class="seg" role="group" aria-label="Switch measurement scope">
-            <button type="button" id="btn-sample" aria-pressed="true">Sample snapshot · 40 runs</button>
-            <button type="button" id="btn-full" aria-pressed="false">Full audit · 180 runs</button>
+        <p class="sec-sub">No passwords, no access to your website, no meeting. Everything starts and ends by email.</p>
+        <div class="steps">
+          <div class="step-card">
+            <div class="step-no">STEP 1</div>
+            <h3>You email us</h3>
+            <p>Send your clinic name and website to <a href="mailto:nmdbya@gmail.com">nmdbya@gmail.com</a>. That's the whole intake — <strong>nothing else is needed to start.</strong></p>
           </div>
-          <p class="formula" id="formula">
-            <span>5 patient questions</span><span class="op">×</span>
-            <span>3 engines</span><span class="op">×</span>
-            <span>3 runs each</span><span class="op">=</span>
-            <span class="total">45 runs (40 completed)</span>
-          </p>
-          <p class="method-note" id="method-note">
-            <strong>The sample is a snapshot, not a full audit.</strong> First batch measured on 2026-11-19: 45 runs planned, 40 completed, across ChatGPT, Perplexity, and Gemini. The sample is small — it shows whether a problem exists, and is not the same scope as a full audit.
-          </p>
+          <div class="step-card">
+            <div class="step-no">STEP 2</div>
+            <h3>We run the checks</h3>
+            <p>Your patients' real questions go through the AI engines, <strong>three runs each</strong>, plus the technical check of your site — llms.txt, FAQ, and schema.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-no">STEP 3</div>
+            <h3>You get the report</h3>
+            <p>The audit report, the Top 10 fix list, and the 30-day plan land in your inbox. <strong>Then you decide</strong> whether to act on them.</p>
+          </div>
         </div>
       </section>
 
       <!-- PRICING -->
       <section id="pricing">
         <div class="sec-head">
-          <span class="no">06 / PRICING</span>
-          <h2 class="sec-title">Pricing</h2>
+          <span class="no">08 / PRICING</span>
+          <h2 class="sec-title">Flat fees. No surprises.</h2>
         </div>
+        <p class="sec-sub">One price buys the measurement and the fix list. There is no retainer and no monthly fee.</p>
         <div class="prices">
           <div class="price featured">
             <p class="who">FIRST ORDER</p>
@@ -492,7 +707,7 @@
       <!-- FAQ -->
       <section id="faq">
         <div class="sec-head">
-          <span class="no">07 / FAQ</span>
+          <span class="no">09 / FAQ</span>
           <h2 class="sec-title">Frequently asked questions</h2>
         </div>
         <div class="faq">
